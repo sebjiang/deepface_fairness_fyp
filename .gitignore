@@ -218,3 +218,15 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+.venv/
+data/
+.DS_Store
+.venv/
+data/
+.DS_Store
+
+# photos in the project root (real people), keep local
+/*.jpg
+/*.jpeg
+/*.png
+results/preds_*.csv

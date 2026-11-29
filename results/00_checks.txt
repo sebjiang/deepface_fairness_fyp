@@ -1,0 +1,35 @@
+1. wrapper vs DeepFace.analyze (40 FairFace images, detector skip)
+   age same (as int): 1.000
+   gender same: 1.000
+   race same:   1.000
+   max diff in P(woman): 2.32e-06
+   time per image: wrapper 0.28s, DeepFace.analyze 0.26s
+
+2. PyTorch vs ONNX weights (same 40 images)
+   age    max prob diff 3.73e-07, same top class 1.000
+   gender max prob diff 1.19e-06, same top class 1.000
+   race   max prob diff 1.61e-06, same top class 1.000
+
+3. layers shared between age, gender and race models
+   backbone.conv1_1.weight      age=gender: True  age=race: True
+   backbone.conv1_2.weight      age=gender: True  age=race: True
+   backbone.conv2_1.weight      age=gender: True  age=race: True
+   backbone.conv2_2.weight      age=gender: True  age=race: True
+   backbone.conv3_1.weight      age=gender: True  age=race: True
+   backbone.conv3_2.weight      age=gender: True  age=race: True
+   backbone.conv3_3.weight      age=gender: True  age=race: True
+   backbone.conv4_1.weight      age=gender: True  age=race: True
+   backbone.conv4_2.weight      age=gender: True  age=race: True
+   backbone.conv4_3.weight      age=gender: True  age=race: True
+   backbone.conv5_1.weight      age=gender: True  age=race: True
+   backbone.conv5_2.weight      age=gender: True  age=race: True
+   backbone.conv5_3.weight      age=gender: True  age=race: True
+   backbone.fc6.weight          age=gender: False  age=race: False
+   backbone.fc7.weight          age=gender: False  age=race: False
+   predictions.weight           different shape (task specific head)
+
+4. DeepFace.analyze default detector: opencv, default enforce_detection: True
+   parameters per attribute model: 134.3 million
+
+5. shared trunk shortcut vs full models, max prob diff: 0.00e+00
+   time per image with shortcut: 0.23s
