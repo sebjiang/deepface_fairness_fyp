@@ -230,3 +230,6 @@ data/
 /*.jpeg
 /*.png
 results/preds_*.csv
+
+# full working notes, keep local
+docs/notes.md
