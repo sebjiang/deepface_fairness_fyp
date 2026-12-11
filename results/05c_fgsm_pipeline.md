@@ -1,0 +1,5 @@
+## Gender label after the attack, full DeepFace pipeline (12 Gemini portraits)
+eps  2: label changed in 42% (retinaface, png), 42% (retinaface, jpeg q90), 42% (opencv default, png)
+eps  4: label changed in 50% (retinaface, png), 50% (retinaface, jpeg q90), 42% (opencv default, png)
+eps  8: label changed in 67% (retinaface, png), 67% (retinaface, jpeg q90), 42% (opencv default, png)
+eps 16: label changed in 75% (retinaface, png), 83% (retinaface, jpeg q90), 50% (opencv default, png)
