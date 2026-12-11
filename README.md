@@ -7,6 +7,9 @@ DeepFace's age, gender and race predictions are often used as if they were groun
 1. how accurate they are for different groups of people (race x gender x age)
 2. whether the face detector changes the answer
 3. what DeepFace says about AI generated (Gemini) faces
+4. whether everyday image changes and framing change the labels
+5. whether small adversarial changes (FGSM) can flip the labels
+6. what an audit that trusts DeepFace would conclude
 
 ## Setup
 
@@ -34,7 +37,7 @@ This gives 1,400 FairFace validation images (adults, 100 per race x gender) and 
 
 ## Running
 
-Run from the project root, in order:
+Run from the project root, in order (or all at once with `bash run_all.sh`):
 
 | Script | What it does | Output |
 |---|---|---|
@@ -47,8 +50,16 @@ Run from the project root, in order:
 | `02_detectors.py`, `02b_detectors_results.py` | opencv vs retinaface vs yunet vs centerface | `results/02_detectors.md` |
 | `03_t2i.py`, `03b_t2i_results.py` | Gemini portraits and the job counterfactual | `results/03_t2i.md` |
 | `03c_no_face.py` | what DeepFace says when there is no face (`enforce_detection=False`) | `results/03c_no_face.md` |
+| `04a_landmarks.py` | average eye and mouth positions, used to place the sunglasses and mask boxes | printed |
+| `04_shifts.py`, `04c_shifts_results.py` | 17 everyday image changes (mirror, blur, jpeg, masks...) | `results/04_shifts.md` |
+| `04b_zoom.py` | tighter and looser crops of the same faces | `results/04b_zoom.md` |
+| `04d_context.py` | hair and surroundings vs face size | `results/04d_context.md` |
+| `04e_expand.py` | DeepFace's `expand_percentage` option in the full pipeline | `results/04e_expand.md` |
+| `05_fgsm.py`, `05b_fgsm_results.py` | FGSM attack on gender, race and age | `results/05_fgsm.md` |
+| `05c_fgsm_pipeline.py` | FGSM on Gemini photos through the full pipeline (png and jpeg) | `results/05c_fgsm_pipeline.md` |
+| `06_audit.py` | simulated audits with a known share of women, and a correction | `results/06_audit.md` |
 
-Figures go to `results/figures/`. The background research is in `docs/background.md`.
+Figures go to `results/figures/`. The background research is in `docs/background.md` and a short summary of every step is in `docs/overview.md`.
 
 ## Code
 
@@ -56,3 +67,5 @@ Figures go to `results/figures/`. The background research is in `docs/background
 * `src/data.py`: loads the samples.
 * `src/metrics.py`: accuracy with 95% confidence intervals (Wilson), confusion matrices, label shares.
 * `src/plots.py`: shared figure style.
+* `src/shifts.py`: the image changes used in step 4.
+* `src/attack.py`: the FGSM attack used in step 5.
